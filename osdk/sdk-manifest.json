@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-522-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5229",
+  "ontologySha256": "db5e236b5dbdf6b506971a691bddea29201529376619593e20e08814d54258a3",
+  "ontologyMetadataSha256": "43676702a85e5787edcff5d77498a3652329052e3c8cf4a859557b1332c404a9",
+  "sdkTreeSha256": "6783bcfdb0fe0cd6b679737e694b2c4d4ea8733345f54074af32e16052d7e574",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a18d42aae46d115d348b40711811e46d4dbc85be2cc1da805140c24ac245183f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e5810d2a2f2f4b08df71ca4a856d8c533407e726acb8082290aca754d5f48098"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f7ec3de60c96624dd825a058c4342919164545c65615a4677150a0ac5228d926"
+    },
+    {
+      "path": "sdk/ontology/actions/activateComplianceScope.ts",
+      "sha256": "9e1cfd6b74920649cd2eec3ab668534bc3860d2c3b78eeab4587b069af10356d"
+    },
+    {
+      "path": "sdk/ontology/actions/bookCarrierLeg.ts",
+      "sha256": "ebbba90fcf9ac29108cdff29514b23150fdf0a1fd75c3e2351cdf01c0a135814"
+    },
+    {
+      "path": "sdk/ontology/actions/fileCustomsDeclaration.ts",
+      "sha256": "273065e4b98d2b81159aef518a1b16aa0bac4ac47752bdc7d3c8b12a6a547eb3"
+    },
+    {
+      "path": "sdk/ontology/actions/generateRoutingPlan.ts",
+      "sha256": "b38e35edf27bc5fb065fd9b75cb3281372c02502b1f238e951387c675cca3bd3"
+    },
+    {
+      "path": "sdk/ontology/actions/stageCrossDockCargo.ts",
+      "sha256": "bdc790be5a17331a1398aa90afdba34391b0306840cc06b850e3ec0ca0d5366b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6a4a5098194582ae074841c7b8ba866c72f6439a3485ddaebd01ee9c884f15d0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c657918d91e1e889064c9ebfb43b67751d87ca53e6f63e241357f33237d569ba"
+    },
+    {
+      "path": "sdk/ontology/objects/CarrierBooking.ts",
+      "sha256": "7a83aab28e1d5e6a343e5ee201327d1519ac71236297af630f0de0ea70296393"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceScope.ts",
+      "sha256": "beedc05d2ffb9b2fc5d88e2c31b6d4223be56ca8f81fba31a9a34c8144169a4e"
+    },
+    {
+      "path": "sdk/ontology/objects/Consignment.ts",
+      "sha256": "5daa1d0896bc11e9f79ec0acde01acfc6c8c4239553af36900b3cffce4f20274"
+    },
+    {
+      "path": "sdk/ontology/objects/CrossDockStaging.ts",
+      "sha256": "c294523f9363c601c4cf0cda8aa38f2e2f7a788c7d8da3eefcdc7ce12741dfa1"
+    },
+    {
+      "path": "sdk/ontology/objects/CustomsDeclaration.ts",
+      "sha256": "e04897e42a7243bef69cb2e6fde7bf2093b47a9e88c7a8a9ce5e8258ac2072ce"
+    },
+    {
+      "path": "sdk/ontology/objects/RoutingPlan.ts",
+      "sha256": "7db9f0ae4f9991871f7b88039a523a871bac5339d44b208b2c4412f6f756bb73"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
