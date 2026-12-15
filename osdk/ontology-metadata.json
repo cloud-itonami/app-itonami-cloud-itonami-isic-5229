@@ -1,0 +1,2254 @@
+{
+  "actionTypes": {
+    "activate-compliance-scope": {
+      "apiName": "activate-compliance-scope",
+      "description": "Activates a compliance scope record for a jurisdiction and trade agreement, enforcing licensing and regulatory requirements on downstream declarations.",
+      "displayName": "Activate Compliance Scope",
+      "operations": [
+        {
+          "objectTypeApiName": "ComplianceScope",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "effectiveFrom": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveFrom",
+          "required": false,
+          "typeClasses": []
+        },
+        "effectiveTo": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveTo",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jurisdictionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JurisdictionCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "licenseRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "LicenseRequired",
+          "required": true,
+          "typeClasses": []
+        },
+        "scopeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScopeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "tradeAgreement": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TradeAgreement",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-compliance-scope",
+      "status": "ACTIVE"
+    },
+    "book-carrier-leg": {
+      "apiName": "book-carrier-leg",
+      "description": "Creates a new carrier booking record for a specific transport leg, linking it to a consignment and validating mode and schedule constraints.",
+      "displayName": "Book Carrier Leg",
+      "operations": [
+        {
+          "objectTypeApiName": "CarrierBooking",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "arrivalScheduled": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ArrivalScheduled",
+          "required": false,
+          "typeClasses": []
+        },
+        "bookingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BookingId",
+          "required": true,
+          "typeClasses": []
+        },
+        "carrierName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CarrierName",
+          "required": true,
+          "typeClasses": []
+        },
+        "consignmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsignmentId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "departureScheduled": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DepartureScheduled",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "freightRateUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FreightRateUsd",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "transportMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransportMode",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.book-carrier-leg",
+      "status": "ACTIVE"
+    },
+    "file-customs-declaration": {
+      "apiName": "file-customs-declaration",
+      "description": "Submits a customs declaration for a consignment, validating HS codes, declared values, and applicable compliance scope requirements.",
+      "displayName": "File Customs Declaration",
+      "operations": [
+        {
+          "objectTypeApiName": "CustomsDeclaration",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "consignmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsignmentId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "declarationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeclarationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "declaredValueUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DeclaredValueUsd",
+          "required": true,
+          "typeClasses": []
+        },
+        "dutyAmountUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DutyAmountUsd",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "filingTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FilingTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hsCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HsCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "isCleared": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCleared",
+          "required": false,
+          "typeClasses": []
+        },
+        "scopeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScopeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.file-customs-declaration",
+      "status": "ACTIVE"
+    },
+    "generate-routing-plan": {
+      "apiName": "generate-routing-plan",
+      "description": "Produces a multi-carrier, multi-modal routing proposal for a consignment, optimizing for cost, transit time, and compliance constraints.",
+      "displayName": "Generate Routing Plan",
+      "operations": [
+        {
+          "objectTypeApiName": "RoutingPlan",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isMultimodal": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMultimodal",
+          "required": true,
+          "typeClasses": []
+        },
+        "optimizationScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OptimizationScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "routingPlanId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoutingPlanId",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalCostUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalCostUsd",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalTransitDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalTransitDays",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.generate-routing-plan",
+      "status": "ACTIVE"
+    },
+    "stage-cross-dock-cargo": {
+      "apiName": "stage-cross-dock-cargo",
+      "description": "Records cargo arrival at a cross-dock facility and initiates sorting, consolidation, or robotics-assisted verification workflows.",
+      "displayName": "Stage Cross-Dock Cargo",
+      "operations": [
+        {
+          "objectTypeApiName": "CrossDockStaging",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bookingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BookingId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "facilityCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FacilityCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "inboundTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "InboundTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "isRoboticsAssisted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRoboticsAssisted",
+          "required": false,
+          "typeClasses": []
+        },
+        "outboundTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OutboundTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "palletCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PalletCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "stagingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StagingId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.stage-cross-dock-cargo",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isic-5229 under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "CarrierBooking": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "consignment",
+          "cardinality": "ONE",
+          "displayName": "consignment",
+          "foreignKeyPropertyApiName": "consignmentId",
+          "linkTypeRid": "ri.Consignment.consignment-has-carrier-booking.CarrierBooking",
+          "objectTypeApiName": "Consignment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crossDockStagings",
+          "cardinality": "MANY",
+          "displayName": "crossDockStagings",
+          "linkTypeRid": "ri.CarrierBooking.carrier-booking-passes-through-cross-dock.CrossDockStaging",
+          "objectTypeApiName": "CrossDockStaging",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CarrierBooking",
+        "datasources": [],
+        "description": "A reservation placed with a specific carrier (air, ocean, rail, road) for a leg of a consignment's routing plan.",
+        "displayName": "Carrier Booking",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "bookingId",
+        "properties": {
+          "arrivalScheduled": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ArrivalScheduled",
+            "rid": "ri.CarrierBooking.arrivalScheduled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bookingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BookingId",
+            "rid": "ri.CarrierBooking.bookingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "carrierName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CarrierName",
+            "rid": "ri.CarrierBooking.carrierName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consignmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsignmentId",
+            "rid": "ri.CarrierBooking.consignmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CarrierBooking.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "departureScheduled": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DepartureScheduled",
+            "rid": "ri.CarrierBooking.departureScheduled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CarrierBooking.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CarrierBooking.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "freightRateUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FreightRateUsd",
+            "rid": "ri.CarrierBooking.freightRateUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CarrierBooking.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transportMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TransportMode",
+            "rid": "ri.CarrierBooking.transportMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CarrierBooking.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CarrierBooking.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CarrierBooking",
+        "status": "ACTIVE",
+        "titleProperty": "bookingId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ComplianceScope": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "customsDeclarations",
+          "cardinality": "MANY",
+          "displayName": "customsDeclarations",
+          "linkTypeRid": "ri.ComplianceScope.compliance-scope-governs-customs-declaration.CustomsDeclaration",
+          "objectTypeApiName": "CustomsDeclaration",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ComplianceScope",
+        "datasources": [],
+        "description": "A regulatory compliance boundary defining which jurisdictions, trade agreements, and licensing requirements apply to a consignment or operation.",
+        "displayName": "Compliance Scope",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "scopeId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ComplianceScope.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveFrom": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveFrom",
+            "rid": "ri.ComplianceScope.effectiveFrom",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveTo": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveTo",
+            "rid": "ri.ComplianceScope.effectiveTo",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ComplianceScope.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ComplianceScope.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ComplianceScope.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jurisdictionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JurisdictionCode",
+            "rid": "ri.ComplianceScope.jurisdictionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "licenseRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "LicenseRequired",
+            "rid": "ri.ComplianceScope.licenseRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scopeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScopeId",
+            "rid": "ri.ComplianceScope.scopeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tradeAgreement": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TradeAgreement",
+            "rid": "ri.ComplianceScope.tradeAgreement",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ComplianceScope.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ComplianceScope.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ComplianceScope",
+        "status": "ACTIVE",
+        "titleProperty": "scopeId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Consignment": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "carrierBookings",
+          "cardinality": "MANY",
+          "displayName": "carrierBookings",
+          "linkTypeRid": "ri.Consignment.consignment-has-carrier-booking.CarrierBooking",
+          "objectTypeApiName": "CarrierBooking",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "customsDeclarations",
+          "cardinality": "MANY",
+          "displayName": "customsDeclarations",
+          "linkTypeRid": "ri.Consignment.consignment-requires-customs-declaration.CustomsDeclaration",
+          "objectTypeApiName": "CustomsDeclaration",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "routingPlan",
+          "cardinality": "ONE",
+          "displayName": "routingPlan",
+          "foreignKeyPropertyApiName": "routingPlanId",
+          "linkTypeRid": "ri.RoutingPlan.routing-plan-covers-consignment.Consignment",
+          "objectTypeApiName": "RoutingPlan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Consignment",
+        "datasources": [],
+        "description": "A shipment record booked by a shipper and arranged by the freight forwarder across one or more carriers and modes.",
+        "displayName": "Consignment",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "consignmentId",
+        "properties": {
+          "bookingTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "BookingTimestamp",
+            "rid": "ri.Consignment.bookingTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cargoWeightKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CargoWeightKg",
+            "rid": "ri.Consignment.cargoWeightKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consignmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsignmentId",
+            "rid": "ri.Consignment.consignmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Consignment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "destinationLocation": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DestinationLocation",
+            "rid": "ri.Consignment.destinationLocation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Consignment.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Consignment.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Consignment.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isHazardous": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsHazardous",
+            "rid": "ri.Consignment.isHazardous",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originLocation": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginLocation",
+            "rid": "ri.Consignment.originLocation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routingPlanId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoutingPlanId",
+            "rid": "ri.Consignment.routingPlanId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shipperName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShipperName",
+            "rid": "ri.Consignment.shipperName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Consignment.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Consignment.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Consignment",
+        "status": "ACTIVE",
+        "titleProperty": "consignmentId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CrossDockStaging": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "carrierBooking",
+          "cardinality": "ONE",
+          "displayName": "carrierBooking",
+          "foreignKeyPropertyApiName": "bookingId",
+          "linkTypeRid": "ri.CarrierBooking.carrier-booking-passes-through-cross-dock.CrossDockStaging",
+          "objectTypeApiName": "CarrierBooking",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CrossDockStaging",
+        "datasources": [],
+        "description": "A temporary staging record for cargo being sorted, consolidated, or re-staged at a cross-dock facility before onward carriage.",
+        "displayName": "Cross-Dock Staging",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "stagingId",
+        "properties": {
+          "bookingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BookingId",
+            "rid": "ri.CrossDockStaging.bookingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CrossDockStaging.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CrossDockStaging.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CrossDockStaging.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "facilityCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FacilityCode",
+            "rid": "ri.CrossDockStaging.facilityCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CrossDockStaging.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inboundTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "InboundTimestamp",
+            "rid": "ri.CrossDockStaging.inboundTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isRoboticsAssisted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRoboticsAssisted",
+            "rid": "ri.CrossDockStaging.isRoboticsAssisted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outboundTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OutboundTimestamp",
+            "rid": "ri.CrossDockStaging.outboundTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "palletCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PalletCount",
+            "rid": "ri.CrossDockStaging.palletCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stagingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StagingId",
+            "rid": "ri.CrossDockStaging.stagingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CrossDockStaging.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CrossDockStaging.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CrossDockStaging",
+        "status": "ACTIVE",
+        "titleProperty": "stagingId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CustomsDeclaration": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "consignment",
+          "cardinality": "ONE",
+          "displayName": "consignment",
+          "foreignKeyPropertyApiName": "consignmentId",
+          "linkTypeRid": "ri.Consignment.consignment-requires-customs-declaration.CustomsDeclaration",
+          "objectTypeApiName": "Consignment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "complianceScope",
+          "cardinality": "ONE",
+          "displayName": "complianceScope",
+          "foreignKeyPropertyApiName": "scopeId",
+          "linkTypeRid": "ri.ComplianceScope.compliance-scope-governs-customs-declaration.CustomsDeclaration",
+          "objectTypeApiName": "ComplianceScope",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CustomsDeclaration",
+        "datasources": [],
+        "description": "A regulatory filing prepared by the customs broker to clear goods through customs authorities.",
+        "displayName": "Customs Declaration",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "declarationId",
+        "properties": {
+          "consignmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsignmentId",
+            "rid": "ri.CustomsDeclaration.consignmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CustomsDeclaration.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "declarationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeclarationId",
+            "rid": "ri.CustomsDeclaration.declarationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "declaredValueUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DeclaredValueUsd",
+            "rid": "ri.CustomsDeclaration.declaredValueUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dutyAmountUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DutyAmountUsd",
+            "rid": "ri.CustomsDeclaration.dutyAmountUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CustomsDeclaration.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CustomsDeclaration.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "filingTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FilingTimestamp",
+            "rid": "ri.CustomsDeclaration.filingTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CustomsDeclaration.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hsCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HsCode",
+            "rid": "ri.CustomsDeclaration.hsCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCleared": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCleared",
+            "rid": "ri.CustomsDeclaration.isCleared",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scopeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScopeId",
+            "rid": "ri.CustomsDeclaration.scopeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CustomsDeclaration.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CustomsDeclaration.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CustomsDeclaration",
+        "status": "ACTIVE",
+        "titleProperty": "declarationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "RoutingPlan": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "consignments",
+          "cardinality": "MANY",
+          "displayName": "consignments",
+          "linkTypeRid": "ri.RoutingPlan.routing-plan-covers-consignment.Consignment",
+          "objectTypeApiName": "Consignment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "RoutingPlan",
+        "datasources": [],
+        "description": "A multi-carrier, multi-modal routing proposal that chains carrier bookings and staging events into an end-to-end transit path.",
+        "displayName": "Routing Plan",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "routingPlanId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.RoutingPlan.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedTimestamp",
+            "rid": "ri.RoutingPlan.createdTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.RoutingPlan.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.RoutingPlan.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.RoutingPlan.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isMultimodal": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsMultimodal",
+            "rid": "ri.RoutingPlan.isMultimodal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "optimizationScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OptimizationScore",
+            "rid": "ri.RoutingPlan.optimizationScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routingPlanId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoutingPlanId",
+            "rid": "ri.RoutingPlan.routingPlanId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalCostUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalCostUsd",
+            "rid": "ri.RoutingPlan.totalCostUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalTransitDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalTransitDays",
+            "rid": "ri.RoutingPlan.totalTransitDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.RoutingPlan.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.RoutingPlan.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.RoutingPlan",
+        "status": "ACTIVE",
+        "titleProperty": "routingPlanId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiIsic5229",
+    "description": "Ontology for ISIC Rev.5 5229 covering multi-carrier routing, customs-compliance-scope management, consignment booking, and cross-dock staging for community-run freight forwarding and customs brokerage",
+    "displayName": "Community Freight Forwarding & Customs Brokerage Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-522-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
