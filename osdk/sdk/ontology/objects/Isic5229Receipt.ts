@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CarrierBooking } from './CarrierBooking.js';
+import type { Isic5229SchemeEntry } from './Isic5229SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrossDockStaging {
+export namespace Isic5229Receipt {
   export type PropertyKeys =
-    | 'bookingId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'facilityCode'
     | 'governanceStatus'
-    | 'inboundTimestamp'
-    | 'isRoboticsAssisted'
-    | 'outboundTimestamp'
-    | 'palletCount'
-    | 'stagingId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly carrierBooking: $SingleLinkAccessor<CarrierBooking>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5229SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +64,45 @@ export namespace CrossDockStaging {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityCode'
-     */
-    readonly facilityCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InboundTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inboundTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRoboticsAssisted'
+     *   display name: 'ReceiptId'
      */
-    readonly isRoboticsAssisted: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OutboundTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly outboundTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PalletCount'
+     *   display name: 'RootCid'
      */
-    readonly palletCount: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StagingId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly stagingId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace CrossDockStaging {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrossDockStaging, CrossDockStaging.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5229Receipt, Isic5229Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrossDockStaging.Props = keyof CrossDockStaging.Props,
-  > = $Osdk.Instance<CrossDockStaging, OPTIONS, K>;
+    K extends keyof Isic5229Receipt.Props = keyof Isic5229Receipt.Props,
+  > = $Osdk.Instance<Isic5229Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrossDockStaging.Props = keyof CrossDockStaging.Props,
+    K extends keyof Isic5229Receipt.Props = keyof Isic5229Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrossDockStaging extends $ObjectTypeDefinition {
+export interface Isic5229Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrossDockStaging';
-  primaryKeyApiName: 'stagingId';
+  apiName: 'Isic5229Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrossDockStaging.ObjectSet;
-    props: CrossDockStaging.Props;
-    linksType: CrossDockStaging.Links;
-    strictProps: CrossDockStaging.StrictProps;
-    requiredProps: 'stagingId';
-    apiName: 'CrossDockStaging';
-    description: 'A temporary staging record for cargo being sorted, consolidated, or re-staged at a cross-dock facility before onward carriage.';
-    displayName: 'Cross-Dock Staging';
+    objectSet: Isic5229Receipt.ObjectSet;
+    props: Isic5229Receipt.Props;
+    linksType: Isic5229Receipt.Links;
+    strictProps: Isic5229Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5229Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5229.';
+    displayName: 'ISIC-5229 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface CrossDockStaging extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carrierBooking: $ObjectMetadata.Link<CarrierBooking, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic5229SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stagingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +199,45 @@ export interface CrossDockStaging extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityCode'
-       */
-      facilityCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InboundTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      inboundTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRoboticsAssisted'
+       *   display name: 'ReceiptId'
        */
-      isRoboticsAssisted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutboundTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      outboundTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PalletCount'
+       *   display name: 'RootCid'
        */
-      palletCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StagingId'
+       *   display name: 'SchemeEntryId'
        */
-      stagingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface CrossDockStaging extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CrossDockStaging';
+    rid: 'ri.Isic5229Receipt';
     status: 'ACTIVE';
-    titleProperty: 'stagingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrossDockStaging = {
+export const Isic5229Receipt = {
   type: 'object',
-  apiName: 'CrossDockStaging',
+  apiName: 'Isic5229Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stagingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrossDockStaging',
+    rid: 'ri.Isic5229Receipt',
   },
-} satisfies CrossDockStaging & { internalDoNotUseMetadata: { rid: string } } as CrossDockStaging;
+} satisfies Isic5229Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5229Receipt;

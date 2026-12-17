@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace stageCrossDockCargo {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bookingId: {
-      displayName: 'BookingId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -35,46 +53,40 @@ export namespace stageCrossDockCargo {
       nullable: false;
       type: 'string';
     };
-    facilityCode: {
-      displayName: 'FacilityCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    inboundTimestamp: {
-      displayName: 'InboundTimestamp';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    isRoboticsAssisted: {
-      displayName: 'IsRoboticsAssisted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    outboundTimestamp: {
-      displayName: 'OutboundTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    palletCount: {
-      displayName: 'PalletCount';
-      multiplicity: false;
-      nullable: true;
       type: 'integer';
     };
-    stagingId: {
-      displayName: 'StagingId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +104,16 @@ export namespace stageCrossDockCargo {
   };
 
   /**
-   * Records cargo arrival at a cross-dock facility and initiates sorting, consolidation, or robotics-assisted verification workflows.
+   * Deterministically register a ISIC-5229 concept node from the official codebook.
    */
   export interface Params {
-    readonly bookingId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,19 +121,17 @@ export namespace stageCrossDockCargo {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityCode: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inboundTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isRoboticsAssisted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly outboundTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly palletCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stagingId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace stageCrossDockCargo {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records cargo arrival at a cross-dock facility and initiates sorting, consolidation, or robotics-assisted verification workflows.
+     * Deterministically register a ISIC-5229 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: stageCrossDockCargo.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<stageCrossDockCargo.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records cargo arrival at a cross-dock facility and initiates sorting, consolidation, or robotics-assisted verification workflows.
+ * Deterministically register a ISIC-5229 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bookingId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} facilityCode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} inboundTimestamp
- * @param {ActionParam.PrimitiveType<"boolean">} [isRoboticsAssisted]
- * @param {ActionParam.PrimitiveType<"timestamp">} outboundTimestamp
- * @param {ActionParam.PrimitiveType<"integer">} [palletCount]
- * @param {ActionParam.PrimitiveType<"string">} stagingId
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface stageCrossDockCargo extends ActionDefinition<stageCrossDockCargo.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'stageCrossDockCargo';
-    description: 'Records cargo arrival at a cross-dock facility and initiates sorting, consolidation, or robotics-assisted verification workflows.';
-    displayName: 'Stage Cross-Dock Cargo';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-5229 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CrossDockStaging: {
+      Isic5229ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: stageCrossDockCargo.ParamsDefinition;
-    rid: 'ri.action.stage-cross-dock-cargo';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'stage-cross-dock-cargo';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: stageCrossDockCargo.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'stageCrossDockCargo';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'stage-cross-dock-cargo';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const stageCrossDockCargo: stageCrossDockCargo = {
-  apiName: 'stageCrossDockCargo',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'stage-cross-dock-cargo',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
