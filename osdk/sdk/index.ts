@@ -1,22 +1,16 @@
-export {
-  activateComplianceScope,
-  bookCarrierLeg,
-  fileCustomsDeclaration,
-  generateRoutingPlan,
-  stageCrossDockCargo,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CarrierBooking,
-  ComplianceScope,
-  Consignment,
-  CrossDockStaging,
-  CustomsDeclaration,
-  RoutingPlan,
+  RepositoryAnchor,
+  Isic5229ConceptNode,
+  Isic5229CrosswalkEdge,
+  Isic5229Receipt,
+  Isic5229SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

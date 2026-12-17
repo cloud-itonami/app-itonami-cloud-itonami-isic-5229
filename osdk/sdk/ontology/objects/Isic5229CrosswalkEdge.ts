@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Consignment } from './Consignment.js';
+import type { Isic5229ConceptNode } from './Isic5229ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RoutingPlan {
+export namespace Isic5229CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'createdTimestamp'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMultimodal'
-    | 'optimizationScore'
-    | 'routingPlanId'
-    | 'totalCostUsd'
-    | 'totalTransitDays'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly consignments: Consignment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5229ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +58,9 @@ export namespace RoutingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedTimestamp'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly createdTimestamp: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace RoutingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsMultimodal'
+     *   display name: 'MappingRelation'
      */
-    readonly isMultimodal: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OptimizationScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly optimizationScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoutingPlanId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routingPlanId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCostUsd'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalCostUsd: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalTransitDays'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly totalTransitDays: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace RoutingPlan {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RoutingPlan, RoutingPlan.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5229CrosswalkEdge, Isic5229CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RoutingPlan.Props = keyof RoutingPlan.Props,
-  > = $Osdk.Instance<RoutingPlan, OPTIONS, K>;
+    K extends keyof Isic5229CrosswalkEdge.Props = keyof Isic5229CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5229CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RoutingPlan.Props = keyof RoutingPlan.Props,
+    K extends keyof Isic5229CrosswalkEdge.Props = keyof Isic5229CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RoutingPlan extends $ObjectTypeDefinition {
+export interface Isic5229CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RoutingPlan';
-  primaryKeyApiName: 'routingPlanId';
+  apiName: 'Isic5229CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RoutingPlan.ObjectSet;
-    props: RoutingPlan.Props;
-    linksType: RoutingPlan.Links;
-    strictProps: RoutingPlan.StrictProps;
-    requiredProps: 'routingPlanId';
-    apiName: 'RoutingPlan';
-    description: 'A multi-carrier, multi-modal routing proposal that chains carrier bookings and staging events into an end-to-end transit path.';
-    displayName: 'Routing Plan';
+    objectSet: Isic5229CrosswalkEdge.ObjectSet;
+    props: Isic5229CrosswalkEdge.Props;
+    linksType: Isic5229CrosswalkEdge.Links;
+    strictProps: Isic5229CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5229CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5229 concepts to external registries.';
+    displayName: 'ISIC-5229 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface RoutingPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consignments: $ObjectMetadata.Link<Consignment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic5229ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routingPlanId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +193,9 @@ export interface RoutingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedTimestamp'
+       *   display name: 'CrosswalkEdgeId'
        */
-      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface RoutingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMultimodal'
+       *   display name: 'MappingRelation'
        */
-      isMultimodal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OptimizationScore'
+       *   display name: 'OntologyVerificationState'
        */
-      optimizationScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoutingPlanId'
+       *   display name: 'RepositoryAnchorId'
        */
-      routingPlanId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCostUsd'
+       *   display name: 'TargetConceptCode'
        */
-      totalCostUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalTransitDays'
+       *   display name: 'TargetSchemeCode'
        */
-      totalTransitDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface RoutingPlan extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RoutingPlan';
+    rid: 'ri.Isic5229CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'routingPlanId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RoutingPlan = {
+export const Isic5229CrosswalkEdge = {
   type: 'object',
-  apiName: 'RoutingPlan',
+  apiName: 'Isic5229CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routingPlanId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RoutingPlan',
+    rid: 'ri.Isic5229CrosswalkEdge',
   },
-} satisfies RoutingPlan & { internalDoNotUseMetadata: { rid: string } } as RoutingPlan;
+} satisfies Isic5229CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5229CrosswalkEdge;

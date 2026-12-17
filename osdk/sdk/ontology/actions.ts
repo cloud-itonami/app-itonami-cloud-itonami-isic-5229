@@ -1,5 +1,3 @@
-export { activateComplianceScope } from './actions/activateComplianceScope.js';
-export { bookCarrierLeg } from './actions/bookCarrierLeg.js';
-export { fileCustomsDeclaration } from './actions/fileCustomsDeclaration.js';
-export { generateRoutingPlan } from './actions/generateRoutingPlan.js';
-export { stageCrossDockCargo } from './actions/stageCrossDockCargo.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
